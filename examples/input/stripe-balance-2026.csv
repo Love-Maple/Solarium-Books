@@ -1,0 +1,7 @@
+id,Type,Source,Amount,Fee,Net,Currency,Created (UTC),Description
+txn_sample_01,charge,ch_sample_01,600.00,17.70,582.30,cad,2026-01-02 15:04:11,Invoice 1001 (Harbour Yoga)
+txn_sample_02,charge,ch_sample_02,600.00,17.70,582.30,cad,2026-01-03 18:22:40,Invoice 1002 (Fernwood Cafe)
+txn_sample_03,payout,po_sample_01,-1164.60,0.00,-1164.60,cad,2026-01-05 00:10:02,STRIPE PAYOUT
+txn_sample_04,charge,ch_sample_03,339.00,10.13,328.87,cad,2026-02-09 14:51:19,Invoice 1004 (Harbour Yoga)
+txn_sample_05,refund,re_sample_01,-113.00,0.00,-113.00,cad,2026-02-16 16:03:55,Refund for Invoice 1004 (Harbour Yoga)
+txn_sample_06,payout,po_sample_02,-215.87,0.00,-215.87,cad,2026-02-19 00:09:47,STRIPE PAYOUT

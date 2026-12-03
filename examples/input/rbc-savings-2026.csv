@@ -1,0 +1,4 @@
+"Account Type","Account Number","Transaction Date","Cheque Number","Description 1","Description 2","CAD$","USD$"
+Savings,XXXX7730,1/8/2026,,"TRANSFER","FROM 4821",2000.00,
+Savings,XXXX7730,1/30/2026,,"INTEREST","",1.84,
+Savings,XXXX7730,2/27/2026,,"INTEREST","",3.12,

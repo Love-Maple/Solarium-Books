@@ -1,0 +1,37 @@
+date,description,vendor,amount,currency,account,category,tax_amount,tax_code,type,memo,source_file
+2026-01-02,Invoice 1001 (Harbour Yoga),Harbour Yoga,600.00,CAD,Stripe CAD,Service Revenue (8000),69.03,HST ON,income,,stripe-balance-2026.csv
+2026-01-02,Stripe processing fees,Stripe,-17.70,CAD,Stripe CAD,Bank Fees & Charges (8715),,,expense,,stripe-balance-2026.csv
+2026-01-03,COSTCO WHOLESALE W535 TORONTO ON,Costco,-339.00,CAD,Amex Business Gold 1009,Office Supplies (8811),39.00,HST ON,expense,Printer and paper. Tax from receipt,amex-2026-01.csv
+2026-01-03,Invoice 1002 (Fernwood Cafe),Fernwood Cafe,600.00,CAD,Stripe CAD,Service Revenue (8000),69.03,HST ON,income,,stripe-balance-2026.csv
+2026-01-03,Stripe processing fees,Stripe,-17.70,CAD,Stripe CAD,Bank Fees & Charges (8715),,,expense,,stripe-balance-2026.csv
+2026-01-05,STRIPE PAYOUT,RBC Business Chequing 4821,-1164.60,CAD,Stripe CAD,,,,transfer,,stripe-balance-2026.csv
+2026-01-07,STRIPE MSP/DIV,Stripe CAD,1164.60,CAD,RBC Business Chequing 4821,,,,transfer,,rbc-chequing-2026.csv
+2026-01-08,TRANSFER TO 7730,RBC Business Savings 7730,-2000.00,CAD,RBC Business Chequing 4821,,,,transfer,,rbc-chequing-2026.csv
+2026-01-08,TRANSFER FROM 4821,RBC Business Chequing 4821,2000.00,CAD,RBC Business Savings 7730,,,,transfer,,rbc-savings-2026.csv
+2026-01-09,ADOBE *CREATIVE CLOUD,Adobe,-113.00,CAD,Amex Business Gold 1009,Dues & Subscriptions (8760),13.00,HST ON,expense,Tax estimated from total,amex-2026-01.csv
+2026-01-14,UBER *TRIP,Uber,-28.25,CAD,Amex Business Gold 1009,Travel (9200),3.25,HST ON,expense,Tax estimated from total,amex-2026-01.csv
+2026-01-15,ROGERS BPY,Rogers,-96.05,CAD,RBC Business Chequing 4821,Telephone & Internet (9225),11.05,HST ON,expense,Tax estimated from total,rbc-chequing-2026.csv
+2026-01-20,PAYMENT RECEIVED - THANK YOU,RBC Business Chequing 4821,1452.31,CAD,Amex Business Gold 1009,,,,card_payment,,amex-2026-01.csv
+2026-01-20,AMEX BANK OF CANADA BPY,Amex Business Gold 1009,-1452.31,CAD,RBC Business Chequing 4821,,,,card_payment,,rbc-chequing-2026.csv
+2026-01-22,THE KEG STEAKHOUSE TORONTO,The Keg,-158.20,CAD,Amex Business Gold 1009,Meals & Entertainment (8523),18.20,HST ON,expense,Client lunch. Tax estimated from total,amex-2026-01.csv
+2026-01-25,COSTCO WHOLESALE W535 TORONTO ON,Costco,56.50,CAD,Amex Business Gold 1009,Office Supplies (8811),6.50,HST ON,expense,Returned toner. Tax from receipt,amex-2026-01.csv
+2026-01-30,MONTHLY FEE,RBC,-25.00,CAD,RBC Business Chequing 4821,Bank Fees & Charges (8715),,,expense,,rbc-chequing-2026.csv
+2026-01-30,INTEREST,RBC,1.84,CAD,RBC Business Savings 7730,Interest Income (8090),,,income,,rbc-savings-2026.csv
+2026-02-02,MAPLE PROPERTIES RENT,Maple Properties,-2260.00,CAD,RBC Business Chequing 4821,Rent (8910),260.00,HST ON,expense,Studio rent. Tax estimated from total,rbc-chequing-2026.csv
+2026-02-03,GOOGLE *WORKSPACE,Google Workspace,-31.64,CAD,Amex Business Gold 1009,Dues & Subscriptions (8760),3.64,HST ON,expense,Tax estimated from total,amex-2026-02.csv
+2026-02-09,Invoice 1004 (Harbour Yoga),Harbour Yoga,339.00,CAD,Stripe CAD,Service Revenue (8000),39.00,HST ON,income,,stripe-balance-2026.csv
+2026-02-09,Stripe processing fees,Stripe,-10.13,CAD,Stripe CAD,Bank Fees & Charges (8715),,,expense,,stripe-balance-2026.csv
+2026-02-11,SHELL C12345 TORONTO,Shell,-84.75,CAD,Amex Business Gold 1009,Vehicle Expenses (9281),9.75,HST ON,expense,Tax estimated from total,amex-2026-02.csv
+2026-02-12,E-TRANSFER RECEIVED LAKESHORE PHYSIO,Lakeshore Physio,3390.00,CAD,RBC Business Chequing 4821,Service Revenue (8000),390.00,HST ON,income,Invoice 1003. HST charged on the invoice,rbc-chequing-2026.csv
+2026-02-14,FACEBK *ADS 7HJ2K,Meta,-250.00,CAD,Amex Business Gold 1009,Advertising & Marketing (8520),,,expense,Check the Meta invoice for HST,amex-2026-02.csv
+2026-02-16,Refund for Invoice 1004 (Harbour Yoga),Harbour Yoga,-113.00,CAD,Stripe CAD,Service Revenue (8000),13.00,HST ON,income,Partial refund to customer,stripe-balance-2026.csv
+2026-02-18,ANNUAL FEE,American Express,-250.00,CAD,Amex Business Gold 1009,Bank Fees & Charges (8715),,,expense,,amex-2026-02.csv
+2026-02-18,GOVERNMENT OF CANADA GST/HST,Canada Revenue Agency,-1200.00,CAD,RBC Business Chequing 4821,HST Payable (2680),,,expense,Q4 2025 GST/HST return,rbc-chequing-2026.csv
+2026-02-19,STRIPE PAYOUT,RBC Business Chequing 4821,-215.87,CAD,Stripe CAD,,,,transfer,,stripe-balance-2026.csv
+2026-02-20,PAYMENT RECEIVED - THANK YOU,RBC Business Chequing 4821,868.85,CAD,Amex Business Gold 1009,,,,card_payment,,amex-2026-02.csv
+2026-02-20,AMEX BANK OF CANADA BPY,Amex Business Gold 1009,-868.85,CAD,RBC Business Chequing 4821,,,,card_payment,,rbc-chequing-2026.csv
+2026-02-23,BEST BUY #940 TORONTO ON,Best Buy,-1469.00,CAD,Amex Business Gold 1009,Equipment (1740),169.00,HST ON,expense,Laptop. Tax from receipt,amex-2026-02.csv
+2026-02-23,STRIPE MSP/DIV,Stripe CAD,215.87,CAD,RBC Business Chequing 4821,,,,transfer,,rbc-chequing-2026.csv
+2026-02-26,E-TRANSFER SENT J DOE,J Doe,-500.00,CAD,RBC Business Chequing 4821,Owner's Draw,,,expense,Owner's personal account. Confirmed by owner,rbc-chequing-2026.csv
+2026-02-27,MONTHLY FEE,RBC,-25.00,CAD,RBC Business Chequing 4821,Bank Fees & Charges (8715),,,expense,,rbc-chequing-2026.csv
+2026-02-27,INTEREST,RBC,3.12,CAD,RBC Business Savings 7730,Interest Income (8090),,,income,,rbc-savings-2026.csv
