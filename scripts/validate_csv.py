@@ -3,8 +3,9 @@
 
 Usage:
     python3 scripts/validate_csv.py solarium-year-of-books-2026.csv
+    python3 scripts/validate_csv.py FILE --country US   # A US Business (Default CA)
     python3 scripts/validate_csv.py FILE --categories path/to/categories.md
-    python3 scripts/validate_csv.py FILE --strict      # Warnings Fail Too
+    python3 scripts/validate_csv.py FILE --strict       # Warnings Fail Too
 
 Standard Library Only. Exit Code 0 When The File Passes, 1 When It Has Errors, 2 When It Can't Be Read.
 """
@@ -36,7 +37,9 @@ TYPES = {"expense", "income", "transfer", "card_payment"}
 PAIRED_TYPES = {"transfer", "card_payment"}
 PAIR_WINDOW = timedelta(days=5)
 
-# Combined Rate Per Tax Code, As (First Day In Effect, Rate) Oldest First. Matches The Contract's Tax Code Table.
+COUNTRIES = ("CA", "US")
+
+# Canada: Combined Rate Per Tax Code, As (First Day In Effect, Rate) Oldest First. Matches The Contract's Tax Code Table.
 TAX_RATES = {
     "HST ON": [(date.min, Decimal("0.13"))],
     "HST NB": [(date.min, Decimal("0.15"))],
@@ -49,6 +52,19 @@ TAX_RATES = {
     "GST+PST MB": [(date.min, Decimal("0.12"))],
     "GST+QST": [(date.min, Decimal("0.14975"))],
 }
+# Canada: The Two Codes That Say A Line Has No Tax On Purpose. tax_amount Is Blank Or 0.00
+UNTAXED_CODES = ("ZERO RATED", "EXEMPT")
+CA_TAX_CODES = [*TAX_RATES, *UNTAXED_CODES]
+
+# United States: Sales Tax Collected On Sales, One Two-Letter Code Per State (Solarium's st_ny Is NY Here).
+# The Rate Depends On The City And County Of The Sale, So It Is Never Checked, Only Recorded.
+US_STATES = {
+    "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS",
+    "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC",
+    "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY",
+}  # fmt: skip
+# The Liability Solarium Keeps For Each State's Collected Sales Tax, Like "Sales Tax Payable (NY)"
+US_SALES_TAX_PAYABLE_RE = re.compile(r"^Sales Tax Payable \(([A-Z]{2})\)$")
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 AMOUNT_RE = re.compile(r"^-?\d+\.\d{2}$")
@@ -62,18 +78,19 @@ INCOME_SECTIONS = {"Income"}
 SPEND_SECTIONS = {"Cost Of Sales", "Expenses"}
 
 
-def find_categories_file(given: str | None) -> Path:
-    """The Categories File: The One Given, Else Next To The Skill In This Repo Or Inside The Skill Zip."""
+def find_categories_file(given: str | None, country: str = "CA") -> Path:
+    """The Country's Categories File: The One Given, Else Next To The Skill In This Repo Or Inside The Skill Zip."""
     if given:
         return Path(given)
+    name = "categories-us.md" if country == "US" else "categories.md"
     here = Path(__file__).resolve().parent
     for candidate in (
-        here.parent / "skills" / "year-of-books" / "references" / "categories.md",
-        here.parent / "references" / "categories.md",
+        here.parent / "skills" / "year-of-books" / "references" / name,
+        here.parent / "references" / name,
     ):
         if candidate.exists():
             return candidate
-    raise FileNotFoundError("Couldn't find categories.md. Pass it with --categories.")
+    raise FileNotFoundError(f"Couldn't find {name}. Pass it with --categories.")
 
 
 def load_categories(path: Path) -> dict[str, str]:
@@ -118,7 +135,18 @@ class Report:
         self.warnings.append(f"Line {line}: {message}" if line else message)
 
 
-def validate(path: Path, categories: dict[str, str]) -> tuple[Report, list[dict]]:
+def category_section(category: str, categories: dict[str, str], country: str) -> str:
+    """The Category's Section, Or "" When It Isn't In The List. A US State's Sales Tax Payable Is Balance Sheet."""
+    if category in categories:
+        return categories[category]
+    if country == "US":
+        found = US_SALES_TAX_PAYABLE_RE.match(category)
+        if found and found.group(1) in US_STATES:
+            return "Balance Sheet"
+    return ""
+
+
+def validate(path: Path, categories: dict[str, str], country: str = "CA") -> tuple[Report, list[dict]]:
     report = Report()
     with path.open(newline="", encoding="utf-8-sig") as f:
         reader = csv.reader(f)
@@ -142,7 +170,7 @@ def validate(path: Path, categories: dict[str, str]) -> tuple[Report, list[dict]
             continue
         row = dict(zip(HEADER, fields))
         row["_line"] = line
-        if check_row(row, line, categories, report):
+        if check_row(row, line, categories, report, country):
             rows.append(row)
 
     check_order(rows, report)
@@ -152,7 +180,7 @@ def validate(path: Path, categories: dict[str, str]) -> tuple[Report, list[dict]
     return report, rows
 
 
-def check_row(row: dict, line: int, categories: dict[str, str], report: Report) -> bool:
+def check_row(row: dict, line: int, categories: dict[str, str], report: Report, country: str = "CA") -> bool:
     """Per-Row Checks. Returns True When The Row Parsed Well Enough For The Cross-Row Checks."""
     ok = True
 
@@ -196,6 +224,7 @@ def check_row(row: dict, line: int, categories: dict[str, str], report: Report) 
 
     # Category
     category = row["category"]
+    section = category_section(category, categories, country)
     if kind in PAIRED_TYPES:
         if category:
             report.error(line, f"A {kind} row has no category. Found {category!r}.")
@@ -204,25 +233,39 @@ def check_row(row: dict, line: int, categories: dict[str, str], report: Report) 
     elif kind in TYPES:
         if not category:
             report.error(line, f"An {kind} row needs a category.")
-        elif category not in categories:
-            report.error(line, f"category {category!r} is not in the categories list.")
+        elif not section:
+            report.error(line, f"category {category!r} is not in the {country} categories list.")
         else:
-            section = categories[category]
             if kind == "income" and section in SPEND_SECTIONS:
                 report.warn(line, f"income row on spend category {category!r}. A refund from a vendor is an expense row.")
             if kind == "expense" and section in INCOME_SECTIONS:
                 report.warn(line, f"expense row on income category {category!r}. A refund to a customer is an income row.")
-    row["_section"] = categories.get(category, "")
+    row["_section"] = section
 
     # Tax
+    if country == "US":
+        check_us_tax(row, line, kind, amount, report)
+    else:
+        check_ca_tax(row, line, kind, amount, day, report)
+    return ok
+
+
+def check_ca_tax(row: dict, line: int, kind: str, amount: Decimal | None, day: date | None, report: Report) -> None:
+    """Canada: GST/HST, PST And QST From The Tax Code Table, Or ZERO RATED / EXEMPT With No Tax."""
     tax_amount, tax_code = row["tax_amount"], row["tax_code"]
+    if tax_code in UNTAXED_CODES:
+        if kind in PAIRED_TYPES:
+            report.error(line, f"A {kind} row can't carry a tax_code. Found {tax_code!r}.")
+        if tax_amount not in ("", "0.00"):
+            report.error(line, f"A {tax_code} line has no tax. Leave tax_amount blank or write 0.00, not {tax_amount!r}.")
+        return
     if tax_amount or tax_code:
         if kind in PAIRED_TYPES:
             report.error(line, f"A {kind} row can't carry tax.")
         if not tax_amount or not tax_code:
             report.error(line, "tax_amount and tax_code go together. Fill in both or neither.")
         if tax_code and tax_code not in TAX_RATES:
-            report.error(line, f"tax_code {tax_code!r} must be one of {', '.join(TAX_RATES)}.")
+            report.error(line, f"tax_code {tax_code!r} must be one of {', '.join(CA_TAX_CODES)}.")
         if tax_amount:
             if not TAX_RE.match(tax_amount):
                 report.error(line, f"tax_amount {tax_amount!r} must be positive with two decimals, like 13.00.")
@@ -241,7 +284,30 @@ def check_row(row: dict, line: int, categories: dict[str, str], report: Report) 
                             f"tax_amount {tax_amount} is more than {tax_code} at {(rate * 100).normalize():f}% could be on "
                             f"{row['amount']} (at most {most}).",
                         )
-    return ok
+
+
+def check_us_tax(row: dict, line: int, kind: str, amount: Decimal | None, report: Report) -> None:
+    """United States: Sales Tax Collected On Sales Only, Coded By State. Purchases Never Carry Tax."""
+    tax_amount, tax_code = row["tax_amount"], row["tax_code"]
+    if not tax_amount and not tax_code:
+        return
+    if kind != "income":
+        report.error(
+            line,
+            f"A US {kind} row has no tax. Sales tax paid on a purchase stays in its amount. Leave both tax columns blank.",
+        )
+        return
+    if not tax_amount or not tax_code:
+        report.error(line, "tax_amount and tax_code go together. Fill in both or neither.")
+    if tax_code and tax_code not in US_STATES:
+        report.error(line, f"tax_code {tax_code!r} must be the two-letter code of the state the sale was taxed in, like NY.")
+    if tax_amount:
+        if not TAX_RE.match(tax_amount):
+            report.error(line, f"tax_amount {tax_amount!r} must be positive with two decimals, like 13.00.")
+        elif Decimal(tax_amount) == 0:
+            report.error(line, "tax_amount is 0.00. Leave both tax columns blank instead.")
+        elif amount is not None and Decimal(tax_amount) >= abs(amount):
+            report.error(line, f"tax_amount {tax_amount} is not less than the amount {row['amount']}.")
 
 
 def check_order(rows: list[dict], report: Report) -> None:
@@ -312,7 +378,7 @@ def check_span(rows: list[dict], report: Report) -> None:
         report.warn(0, f"The file runs from {min(days)} to {max(days)}, more than one year.")
 
 
-def summarize(rows: list[dict], report: Report) -> list[str]:
+def summarize(rows: list[dict], report: Report, country: str = "CA") -> list[str]:
     lines = []
     if not rows:
         return lines
@@ -335,28 +401,34 @@ def summarize(rows: list[dict], report: Report) -> list[str]:
             for r in mine
             if r["type"] == "income" and TAX_RE.match(r["tax_amount"] or "")
         )
-        lines.append(
-            f"{currency}: income {money(income)}, spend {money(spend)}, "
-            f"tax paid {money(paid)}, tax collected {money(collected)}"
-        )
+        untaxed = sum(1 for r in mine if r["tax_code"] in UNTAXED_CODES)
+        if country == "US":
+            lines.append(f"{currency}: income {money(income)}, spend {money(spend)}, sales tax collected {money(collected)}")
+        else:
+            lines.append(
+                f"{currency}: income {money(income)}, spend {money(spend)}, "
+                f"tax paid {money(paid)}, tax collected {money(collected)}, zero-rated or exempt rows {untaxed}"
+            )
     return lines
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate a Year Of Books CSV against the contract.")
     parser.add_argument("csv_file")
+    parser.add_argument("--country", default="CA", type=str.upper, choices=COUNTRIES, help="CA (default) or US.")
     parser.add_argument("--categories", help="Path to categories.md (found next to the skill by default).")
     parser.add_argument("--strict", action="store_true", help="Fail on warnings too.")
     args = parser.parse_args()
 
     try:
-        categories = load_categories(find_categories_file(args.categories))
-        report, rows = validate(Path(args.csv_file), categories)
+        categories = load_categories(find_categories_file(args.categories, args.country))
+        report, rows = validate(Path(args.csv_file), categories, args.country)
     except (OSError, ValueError, UnicodeDecodeError) as e:
         print(f"Can't read the file: {e}", file=sys.stderr)
         return 2
 
-    for line in summarize(rows, report):
+    print(f"Country: {args.country}")
+    for line in summarize(rows, report, args.country):
         print(line)
     for title, items in (("Errors", report.errors), ("Warnings", report.warnings), ("Notes", report.notes)):
         if items:

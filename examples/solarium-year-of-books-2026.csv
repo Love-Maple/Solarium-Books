@@ -8,7 +8,7 @@ date,description,vendor,amount,currency,account,category,tax_amount,tax_code,typ
 2026-01-07,STRIPE MSP/DIV,Stripe CAD,1164.60,CAD,RBC Business Chequing 4821,,,,transfer,,rbc-chequing-2026.csv
 2026-01-08,TRANSFER TO 7730,RBC Business Savings 7730,-2000.00,CAD,RBC Business Chequing 4821,,,,transfer,,rbc-chequing-2026.csv
 2026-01-08,TRANSFER FROM 4821,RBC Business Chequing 4821,2000.00,CAD,RBC Business Savings 7730,,,,transfer,,rbc-savings-2026.csv
-2026-01-09,ADOBE *CREATIVE CLOUD,Adobe,-113.00,CAD,Amex Business Gold 1009,Dues & Subscriptions (8760),13.00,HST ON,expense,Tax estimated from total,amex-2026-01.csv
+2026-01-09,ADOBE *CREATIVE CLOUD,Adobe,-113.00,CAD,Amex Business Gold 1009,Software (9150),13.00,HST ON,expense,Tax estimated from total,amex-2026-01.csv
 2026-01-14,UBER *TRIP,Uber,-28.25,CAD,Amex Business Gold 1009,Travel (9200),3.25,HST ON,expense,Tax estimated from total,amex-2026-01.csv
 2026-01-15,ROGERS BPY,Rogers,-96.05,CAD,RBC Business Chequing 4821,Telephone & Internet (9225),11.05,HST ON,expense,Tax estimated from total,rbc-chequing-2026.csv
 2026-01-20,PAYMENT RECEIVED - THANK YOU,RBC Business Chequing 4821,1452.31,CAD,Amex Business Gold 1009,,,,card_payment,,amex-2026-01.csv
@@ -18,7 +18,8 @@ date,description,vendor,amount,currency,account,category,tax_amount,tax_code,typ
 2026-01-30,MONTHLY FEE,RBC,-25.00,CAD,RBC Business Chequing 4821,Bank Fees & Charges (8715),,,expense,,rbc-chequing-2026.csv
 2026-01-30,INTEREST,RBC,1.84,CAD,RBC Business Savings 7730,Interest Income (8090),,,income,,rbc-savings-2026.csv
 2026-02-02,MAPLE PROPERTIES RENT,Maple Properties,-2260.00,CAD,RBC Business Chequing 4821,Rent (8910),260.00,HST ON,expense,Studio rent. Tax estimated from total,rbc-chequing-2026.csv
-2026-02-03,GOOGLE *WORKSPACE,Google Workspace,-31.64,CAD,Amex Business Gold 1009,Dues & Subscriptions (8760),3.64,HST ON,expense,Tax estimated from total,amex-2026-02.csv
+2026-02-02,NORTHSHORE INSURANCE PREMIUM,Northshore Insurance,-145.00,CAD,RBC Business Chequing 4821,Insurance (8690),,EXEMPT,expense,No GST/HST on the insurer's invoice,rbc-chequing-2026.csv
+2026-02-03,GOOGLE *WORKSPACE,Google Workspace,-31.64,CAD,Amex Business Gold 1009,Software (9150),3.64,HST ON,expense,Tax estimated from total,amex-2026-02.csv
 2026-02-09,Invoice 1004 (Harbour Yoga),Harbour Yoga,339.00,CAD,Stripe CAD,Service Revenue (8000),39.00,HST ON,income,,stripe-balance-2026.csv
 2026-02-09,Stripe processing fees,Stripe,-10.13,CAD,Stripe CAD,Bank Fees & Charges (8715),,,expense,,stripe-balance-2026.csv
 2026-02-11,SHELL C12345 TORONTO,Shell,-84.75,CAD,Amex Business Gold 1009,Vehicle Expenses (9281),9.75,HST ON,expense,Tax estimated from total,amex-2026-02.csv

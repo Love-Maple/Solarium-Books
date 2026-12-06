@@ -1,6 +1,6 @@
 # Export Tips
 
-How to get a year of lines out of the banks, cards and payment processors Canadian small businesses use most. This is general guidance. Menus move and business banking sites differ from personal ones. If a step does not match the screen, search the bank's help for "download transactions" or "eStatements".
+How to get a year of lines out of the banks, cards and payment processors small businesses in Canada and the US use most. This is general guidance. Menus move and business banking sites differ from personal ones. If a step does not match the screen, search the bank's help for "download transactions" or "eStatements".
 
 ## For Every Account
 
@@ -26,11 +26,12 @@ Overlapping files are fine. Duplicates are removed. Missing months are not fine,
 - **ATB Financial.** In online business banking, open the account and look for a download of transactions (CSV). Statements are PDFs.
 - **Credit unions** (Vancity, Meridian, Coast Capital and others). Most offer a CSV download of account activity and PDF statements. Use the generic steps above.
 - **Online banks and fintechs** (Wealthsimple, Neo, Float, Loop, Venn and others). Look for statements or documents for monthly PDFs. Some also offer a CSV export of activity.
+- **US banks** (Chase, Bank of America, Wells Fargo, Capital One, US Bank, credit unions and online banks). Use the generic steps above. Look for download account activity, choose CSV, and get the PDF statements for older months.
 
 ## Credit Cards
 
-- **American Express Canada.** On the website, open the card's statements or recent activity and look for the download option. Choose CSV. Past statements are PDFs. Amex shows charges as positive numbers, so every line gets flipped.
-- **Bank-issued cards** (RBC, TD, Scotiabank, BMO, CIBC and others). Same site as the bank. Open the card account and use the same download steps. Card exports usually show charges as positive.
+- **American Express** (Canada and US). On the website, open the card's statements or recent activity and look for the download option. Choose CSV. Past statements are PDFs. Amex Canada shows charges as positive numbers, so every line gets flipped. Check the signs on any other export before flipping.
+- **Bank-issued cards** (RBC, TD, Scotiabank, BMO, CIBC, Chase, Capital One and others). Same site as the bank. Open the card account and use the same download steps. Card exports usually show charges as positive.
 - **A card shared by more than one person.** Export the whole card, not one cardholder.
 
 ## Payment Processors

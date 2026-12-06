@@ -1,0 +1,36 @@
+date,description,vendor,amount,currency,account,category,tax_amount,tax_code,type,memo,source_file
+2026-01-02,Invoice 2000 (Fourth Ave Dental),Fourth Ave Dental,1500.00,USD,Stripe USD,Sales (1),,,income,Logo design. No sales tax on the invoice,stripe-balance-2026.csv
+2026-01-02,Stripe processing fees,Stripe,-43.80,USD,Stripe USD,Bank Fees (27b),,,expense,,stripe-balance-2026.csv
+2026-01-06,Invoice 2001 (Kerrytown Books),Kerrytown Books,424.00,USD,Stripe USD,Sales (1),24.00,MI,income,Poster prints. Tax from the Stripe invoice,stripe-balance-2026.csv
+2026-01-06,Stripe processing fees,Stripe,-12.60,USD,Stripe USD,Bank Fees (27b),,,expense,,stripe-balance-2026.csv
+2026-01-07,STRIPE PAYOUT,Chase Business Checking 5512,-1867.60,USD,Stripe USD,,,,transfer,,stripe-balance-2026.csv
+2026-01-09,STRIPE TRANSFER ST-7H2K,Stripe USD,1867.60,USD,Chase Business Checking 5512,,,,transfer,,chase-checking-2026.csv
+2026-01-09,ADOBE *CREATIVE CLOUD,Adobe,-59.99,USD,Chase Ink Business Cash 3304,Software (18),,,expense,,chase-ink-2026-01.csv
+2026-01-12,ONLINE TRANSFER TO SAV ...8840,Chase Business Savings 8840,-1000.00,USD,Chase Business Checking 5512,,,,transfer,,chase-checking-2026.csv
+2026-01-12,ONLINE TRANSFER FROM CHK ...5512,Chase Business Checking 5512,1000.00,USD,Chase Business Savings 8840,,,,transfer,,chase-savings-2026.csv
+2026-01-14,UBER *TRIP,Uber,-23.40,USD,Chase Ink Business Cash 3304,Travel (24a),,,expense,,chase-ink-2026-01.csv
+2026-01-15,COMCAST BUSINESS,Comcast,-129.99,USD,Chase Business Checking 5512,Utilities (25),,,expense,Studio internet,chase-checking-2026.csv
+2026-01-16,STAPLES 00123 ANN ARBOR MI,Staples,-86.45,USD,Chase Ink Business Cash 3304,Office Expenses (18),,,expense,Paper and ink,chase-ink-2026-01.csv
+2026-01-20,Invoice 2002 (Brooklyn Paper Co),Brooklyn Paper Co,130.65,USD,Stripe USD,Sales (1),10.65,NY,income,Prints shipped to New York. Tax from the Stripe invoice,stripe-balance-2026.csv
+2026-01-20,Stripe processing fees,Stripe,-4.09,USD,Stripe USD,Bank Fees (27b),,,expense,,stripe-balance-2026.csv
+2026-01-22,ZINGERMANS DELICATESSEN,Zingerman's Deli,-64.20,USD,Chase Ink Business Cash 3304,Meals (24b),,,expense,Client lunch,chase-ink-2026-01.csv
+2026-01-23,STAPLES 00123 ANN ARBOR MI,Staples,21.18,USD,Chase Ink Business Cash 3304,Office Expenses (18),,,expense,Returned ink,chase-ink-2026-01.csv
+2026-01-26,CHASE CREDIT CRD AUTOPAY,Chase Ink Business Cash 3304,-212.86,USD,Chase Business Checking 5512,,,,card_payment,,chase-checking-2026.csv
+2026-01-26,AUTOMATIC PAYMENT - THANK YOU,Chase Business Checking 5512,212.86,USD,Chase Ink Business Cash 3304,,,,card_payment,,chase-ink-2026-01.csv
+2026-01-30,MONTHLY SERVICE FEE,Chase,-15.00,USD,Chase Business Checking 5512,Bank Fees (27b),,,expense,,chase-checking-2026.csv
+2026-01-31,INTEREST PAYMENT,Chase,0.84,USD,Chase Business Savings 8840,Other Income (6),,,income,Bank interest. Check with your accountant,chase-savings-2026.csv
+2026-02-02,LIBERTY LOFTS LLC RENT,Liberty Lofts,-1800.00,USD,Chase Business Checking 5512,Rent (20b),,,expense,Studio rent,chase-checking-2026.csv
+2026-02-03,Refund for Invoice 2001 (Kerrytown Books),Kerrytown Books,-106.00,USD,Stripe USD,Returns and Refunds (2),6.00,MI,income,One poster returned. Tax from the Stripe refund,stripe-balance-2026.csv
+2026-02-04,Invoice 2003 (Fourth Ave Dental),Fourth Ave Dental,850.00,USD,Stripe USD,Sales (1),,,income,Brochure design. No sales tax on the invoice,stripe-balance-2026.csv
+2026-02-04,Stripe processing fees,Stripe,-24.95,USD,Stripe USD,Bank Fees (27b),,,expense,,stripe-balance-2026.csv
+2026-02-05,FIGMA MONTHLY,Figma,-15.00,USD,Chase Ink Business Cash 3304,Software (18),,,expense,,chase-ink-2026-02.csv
+2026-02-06,STRIPE PAYOUT,Chase Business Checking 5512,-845.61,USD,Stripe USD,,,,transfer,,stripe-balance-2026.csv
+2026-02-09,STRIPE TRANSFER ST-9M4P,Stripe USD,845.61,USD,Chase Business Checking 5512,,,,transfer,,chase-checking-2026.csv
+2026-02-10,SHELL OIL 57442 ANN ARBOR MI,Shell,-48.30,USD,Chase Ink Business Cash 3304,Car & Truck (9),,,expense,,chase-ink-2026-02.csv
+2026-02-12,ZELLE PAYMENT TO J RIVERA,J Rivera,-1200.00,USD,Chase Business Checking 5512,Owner Draws,,,expense,Owner's personal account. Confirmed by owner,chase-checking-2026.csv
+2026-02-17,UPWORK *ESCROW,Upwork,-350.00,USD,Chase Ink Business Cash 3304,Contract Labor (11),,,expense,Freelance illustrator,chase-ink-2026-02.csv
+2026-02-20,MICHIGAN TREASURY SALES TAX,Michigan Department of Treasury,-24.00,USD,Chase Business Checking 5512,Sales Tax Payable (MI),,,expense,January Michigan sales tax return,chase-checking-2026.csv
+2026-02-24,CHASE CREDIT CRD AUTOPAY,Chase Ink Business Cash 3304,-413.30,USD,Chase Business Checking 5512,,,,card_payment,,chase-checking-2026.csv
+2026-02-24,AUTOMATIC PAYMENT - THANK YOU,Chase Business Checking 5512,413.30,USD,Chase Ink Business Cash 3304,,,,card_payment,,chase-ink-2026-02.csv
+2026-02-27,MONTHLY SERVICE FEE,Chase,-15.00,USD,Chase Business Checking 5512,Bank Fees (27b),,,expense,,chase-checking-2026.csv
+2026-02-27,INTEREST PAYMENT,Chase,0.77,USD,Chase Business Savings 8840,Other Income (6),,,income,Bank interest. Check with your accountant,chase-savings-2026.csv

@@ -24,8 +24,12 @@ if ! diff -q <(cat "$ROOT/skills/$SKILL/references/csv-contract.md") \
   exit 1
 fi
 
-# Prove The Packaged Validator Finds Its Categories And Passes The Example
+# Prove The Validator Catches Every Planted Mistake
+python3 "$ROOT/scripts/test_validate_csv.py" 2>/dev/null || { echo "The validator's tests failed." >&2; exit 1; }
+
+# Prove The Packaged Validator Finds Both Category Lists And Passes Both Examples
 python3 "$STAGE/$SKILL/scripts/validate_csv.py" "$ROOT/examples/solarium-year-of-books-2026.csv" >/dev/null
+python3 "$STAGE/$SKILL/scripts/validate_csv.py" "$ROOT/examples/us/solarium-year-of-books-2026.csv" --country US >/dev/null
 
 mkdir -p "$OUT_DIR"
 rm -f "$OUT"

@@ -4,17 +4,17 @@ A free, open source AI skill from [Solarium](https://trysolarium.com) that turns
 
 Give your AI every business bank account, credit card and payment processor statement for the year. It reads them, cleans them up, and hands back:
 
-- **One clean CSV** with every line of the year, categorized to a Canadian chart of accounts with CRA GIFI codes, and sales tax split out if you want it.
+- **One clean CSV** with every line of the year, categorized to a Canadian chart of accounts with CRA GIFI codes or a US one with IRS Schedule C lines, and sales tax split out if you want it.
 - **A short year in review** in the chat: what came in, what went out, your top categories and vendors, sales tax paid and collected, and the months worth a second look.
 
 It works in Claude, ChatGPT and other AI apps. No Solarium account needed.
 
 ## What It Does
 
-1. **Helps you export** every statement for the year, as CSV or PDF, with tips for RBC, TD, Scotiabank, BMO, CIBC, National Bank, Desjardins, ATB, Amex, Stripe, Square, Shopify and PayPal.
+1. **Helps you export** every statement for the year, as CSV or PDF, with tips for RBC, TD, Scotiabank, BMO, CIBC, National Bank, Desjardins, ATB, US banks, Amex, Stripe, Square, Shopify and PayPal.
 2. **Reads every file** you upload, puts every amount on the same sign, and removes the duplicates that overlapping exports create.
 3. **Marks transfers and card payments** between your own accounts instead of dropping them, so every account's balance still ties to its statements.
-4. **Cleans vendor names and categorizes** each line to [a chart of accounts](skills/year-of-books/references/categories.md) with GIFI codes. For Canadian businesses it can split out GST/HST, PST or QST on each line.
+4. **Cleans vendor names and categorizes** each line to [a Canadian chart of accounts](skills/year-of-books/references/categories.md) with GIFI codes or [a US one](skills/year-of-books/references/categories-us.md) with Schedule C lines. In Canada it can split out GST/HST, PST or QST on each line. In the US it can split out the state sales tax collected on each sale.
 5. **Shows your year in review** and checks anything it is unsure about with you first.
 6. **Builds one CSV** in [a fixed format](CSV_CONTRACT.md) you can give your accountant or import into Solarium.
 
@@ -74,27 +74,35 @@ If you paste text instead of uploading files, delete full account and card numbe
 | [`CSV_CONTRACT.md`](CSV_CONTRACT.md) | The output format, column by column, with worked examples |
 | [`examples/`](examples) | Made-up sample statements and the CSV they should produce |
 | [`scripts/validate_csv.py`](scripts/validate_csv.py) | Checks a CSV against the contract. Python 3, no installs |
+| [`scripts/test_validate_csv.py`](scripts/test_validate_csv.py) | Plants mistakes in the examples and checks the validator catches each one |
 | [`scripts/build_zip.sh`](scripts/build_zip.sh) | Packages the skill as a zip for Claude |
 
 ## Check A File
 
 ```bash
 python3 scripts/validate_csv.py examples/solarium-year-of-books-2026.csv
+python3 scripts/validate_csv.py examples/us/solarium-year-of-books-2026.csv --country US
 ```
 
-It checks the columns, dates, signed amounts, categories, types and tax, and that every transfer and card payment nets to zero when both accounts are in the file. Add `--strict` to fail on warnings too.
+It checks the columns, dates, signed amounts, categories, types and tax, and that every transfer and card payment nets to zero when both accounts are in the file. `--country` is `CA` by default. Add `--strict` to fail on warnings too. `python3 scripts/test_validate_csv.py` runs the validator's own tests.
 
 ## Examples
 
-`examples/input` holds five made-up statement exports for a made-up Ontario design studio: an RBC chequing and savings account, two overlapping Amex exports and a Stripe balance export. `examples/solarium-year-of-books-2026.csv` is what the skill should produce from them. It shows a Costco charge with HST, Stripe sales, fees and payouts, transfers, card payments, a refund, a GST/HST payment to the CRA, a laptop on Equipment and an owner's draw. All names and numbers are invented.
+`examples/input` holds five made-up statement exports for a made-up Ontario design studio: an RBC chequing and savings account, two overlapping Amex exports and a Stripe balance export. `examples/solarium-year-of-books-2026.csv` is what the skill should produce from them. It shows a Costco charge with HST, software, an exempt insurance premium, Stripe sales, fees and payouts, transfers, card payments, a refund, a GST/HST payment to the CRA, a laptop on Equipment and an owner's draw.
+
+`examples/us/solarium-year-of-books-2026.csv` is the same idea for a made-up Michigan design studio, with no input files: a Chase checking, savings and card account and Stripe. It shows design work with no sales tax, print sales with Michigan and New York sales tax, a customer refund, Stripe fees and payouts, a transfer, card payments, a refund from a vendor, a payment to Michigan for the sales tax collected and an owner draw.
+
+All business names, people and numbers in both examples are invented.
 
 ## Bring It To Solarium
 
-The CSV is yours to keep or hand to your accountant. If you want your books to keep themselves from here, import it into [Solarium](https://trysolarium.com) and start with this year already in. Your bank feeds and receipts keep it current after that. QuickBooks is optional.
+The CSV is yours to keep or hand to your accountant. If you want your books to keep themselves from here, import it into [Solarium](https://trysolarium.com) and start with this year already in. Solarium shows a preview first. Your bank feeds and receipts keep it current after that. QuickBooks is optional.
+
+US files are coming soon. Solarium's import reads Canadian files today and will read US files once its US sales tax table ships.
 
 ## Contributing
 
-Issues and pull requests are welcome. If you change a tax rate or a rule, include the CRA page you checked and the date. Keep the category list in step with Solarium's starter chart of accounts, since the import maps one to one.
+Issues and pull requests are welcome. If you change a tax rate or a rule, include the CRA, IRS or state page you checked and the date. Keep both category lists in step with Solarium's starter charts of accounts, since the import maps one to one.
 
 ## Disclaimer
 
