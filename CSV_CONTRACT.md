@@ -13,7 +13,7 @@ The file is for one business, in Canada or in the United States. Both use the sa
 | Canada | The Canadian categories list (`categories.md`), with CRA GIFI codes | GST/HST, PST and QST by province, plus `ZERO RATED` and `EXEMPT` |
 | United States | The US categories list (`categories-us.md`), with IRS Schedule C lines | Sales tax collected on sales, by state. Never on purchases |
 
-Coming soon: Solarium's import reads US files once its US sales tax table ships. Today it reads Canadian files. A US file is still yours to keep and to give your accountant.
+Solarium's import reads Canadian and US files. A file is also yours to keep and to give your accountant.
 
 ## File
 
@@ -221,12 +221,10 @@ What Solarium does with each column:
 | `date`, `description`, `vendor`, `memo` | The transaction's date, statement text, vendor and memo |
 | `amount` and `type` | The direction. `expense` with a negative amount is a purchase. `expense` with a positive amount is a refund from a vendor. `income` with a positive amount is income. `income` with a negative amount is a refund to a customer. A balance sheet category (Owner's Draw, Loan Payable, HST Payable) is booked to the balance sheet, never to profit and loss. A pair becomes one transfer. A transfer whose other account isn't in the file goes to that account, created if needed, and joins its other half when that statement is imported later |
 | `currency` | The transaction's currency. Amounts in another currency are never added to home currency amounts |
-| `category` | Your own account with that name and code, else that name. A category your chart doesn't have still comes in, uncategorized, with a note to pick one |
-| `tax_amount` and `tax_code` | The tax line. `HST ON` and the other HST codes are HST at that province's rate, `GST` is GST, and the `GST+PST` and `GST+QST` codes are split into their two taxes by rate. `ZERO RATED` and `EXEMPT` are booked with no tax and marked as such |
+| `category` | Your own account with that name and code, else that name. In the US the name comes first, and `Sales Tax Payable (XX)` is created for that state when it's missing. A category your chart doesn't have still comes in, uncategorized, with a note to pick one |
+| `tax_amount` and `tax_code` | The tax line. `HST ON` and the other HST codes are HST at that province's rate, `GST` is GST, and the `GST+PST` and `GST+QST` codes are split into their two taxes by rate. `ZERO RATED` and `EXEMPT` are booked with no tax and marked as such, in Canada only. In the US, a state's code is the sales tax collected for that state, kept in its Sales Tax Payable account. Tax on a US purchase stays in its amount |
 | `source_file` | Kept with the transaction, so anyone can see where each line came from |
 
 Every line lands in review with its category and tax already filled in. The owner approves them, one at a time or all at once. Solarium never moves money. It only records what the statements show.
-
-US files are coming soon. The import has a tax table for each country and only Canada's is built today. Until the US table ships, Solarium doesn't read a US file's state tax codes, so keep a US file for your accountant for now.
 
 Every line keeps a key built from its source_file, account, date, amount and description, so importing the same file again changes nothing. When you connect a bank feed later, its rows are matched to these lines instead of bringing the year in twice. Nothing is sent to QuickBooks until you approve it.

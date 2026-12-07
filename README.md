@@ -98,7 +98,7 @@ All business names, people and numbers in both examples are invented.
 
 The CSV is yours to keep or hand to your accountant. If you want your books to keep themselves from here, import it into [Solarium](https://trysolarium.com) and start with this year already in. Solarium shows a preview first. Your bank feeds and receipts keep it current after that. QuickBooks is optional.
 
-US files are coming soon. Solarium's import reads Canadian files today and will read US files once its US sales tax table ships.
+Solarium's import reads Canadian and US files.
 
 ## Contributing
 

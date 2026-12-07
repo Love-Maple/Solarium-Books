@@ -13,7 +13,7 @@ The file is for one business, in Canada or in the United States. Both use the sa
 | Canada | The Canadian categories list (`categories.md`), with CRA GIFI codes | GST/HST, PST and QST by province, plus `ZERO RATED` and `EXEMPT` |
 | United States | The US categories list (`categories-us.md`), with IRS Schedule C lines | Sales tax collected on sales, by state. Never on purchases |
 
-Coming soon: Solarium's import reads US files once its US sales tax table ships. Today it reads Canadian files. A US file is still yours to keep and to give your accountant.
+Solarium's import reads Canadian and US files. A file is also yours to keep and to give your accountant.
 
 ## File
 
