@@ -22,7 +22,7 @@ It works in Claude, ChatGPT and other AI apps. No Solarium account needed.
 
 ### Claude.ai Or Claude Desktop
 
-1. Build the zip with `scripts/build_zip.sh`, or download it from the latest release. It holds the `year-of-books` folder.
+1. Build the zip with `scripts/build_zip.sh`, or download `year-of-books.zip` from the [latest release](https://github.com/Love-Maple/Solarium-Books/releases/latest). It holds the `year-of-books` folder.
 2. Open **Customize**, then **Skills**. Click **+**, then **Create skill**, then **Upload a skill**, and choose the zip.
 3. Start a chat and say something like "Help me do my books for 2026 from my bank statements."
 
