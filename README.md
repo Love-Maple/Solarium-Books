@@ -1,6 +1,6 @@
 # Year Of Books
 
-A free, open source AI skill from [Solarium](https://trysolarium.com) that turns a year of business statements into books.
+A free, open source AI skill from **[Solarium](https://trysolarium.com/?utm_source=github&utm_medium=readme&utm_campaign=year_of_books)** that turns a year of business statements into books.
 
 Give your AI every business bank account, credit card and payment processor statement for the year. It reads them, cleans them up, and hands back:
 
@@ -8,6 +8,12 @@ Give your AI every business bank account, credit card and payment processor stat
 - **A short year in review** in the chat: what came in, what went out, your top categories and vendors, sales tax paid and collected, and the months worth a second look.
 
 It works in Claude, ChatGPT and other AI apps. No Solarium account needed.
+
+**[Download the skill](https://github.com/Love-Maple/Solarium-Books/releases/latest)** &nbsp;|&nbsp; **[Try Solarium free](https://admin.trysolarium.com/signup?utm_source=github&utm_medium=readme&utm_campaign=year_of_books)** &nbsp;|&nbsp; **[Bookkeeping guides](https://trysolarium.com/resources/?utm_source=github&utm_medium=readme&utm_campaign=year_of_books)**
+
+<p align="center">
+  <img src="docs/images/review-and-confirm-transactions-1.png" alt="A year of books in Solarium's Review Inbox, each line categorized and ready to approve" width="820">
+</p>
 
 ## What It Does
 
@@ -94,11 +100,46 @@ It checks the columns, dates, signed amounts, categories, types and tax, and tha
 
 All business names, people and numbers in both examples are invented.
 
-## Bring It To Solarium
+## Bring It Into Solarium
 
-The CSV is yours to keep or hand to your accountant. If you want your books to keep themselves from here, import it into [Solarium](https://trysolarium.com) and start with this year already in. Solarium shows a preview first. Your bank feeds and receipts keep it current after that. QuickBooks is optional.
+The CSV is yours to keep or hand to your accountant. If you want your books to keep themselves from here, import it into [Solarium](https://trysolarium.com/?utm_source=github&utm_medium=readme&utm_campaign=year_of_books) and start with this year already in.
 
-Solarium's import reads Canadian and US files.
+1. **[Sign up free](https://admin.trysolarium.com/signup?utm_source=github&utm_medium=readme&utm_campaign=year_of_books)** and set up your business. It takes about 5 minutes ([Get Started With Solarium](https://trysolarium.com/resources/how-to/get-started-with-solarium/)).
+2. **Upload the CSV** on the Import page, or hand it to your AI with Solarium connected. Solarium shows a preview first, then brings the year in when you say go.
+3. **Approve the year** in the Review Inbox, one line at a time or all at once ([Review And Confirm Transactions](https://trysolarium.com/resources/how-to/review-and-confirm-transactions/)).
+4. **Check it against your statements** so every account ties ([Check A Statement Against Your Books](https://trysolarium.com/resources/how-to/check-a-statement-against-your-books/)).
+5. **Keep it current** with bank feeds and receipts by email or text ([Connect Your Bank](https://trysolarium.com/resources/how-to/connect-your-bank/)).
+
+<p align="center">
+  <img src="docs/images/check-a-statement-against-your-books-1.png" alt="Checking a card statement against the books in Solarium" width="820">
+</p>
+
+Solarium reads Canadian and US files. QuickBooks is optional. Importing the same file twice changes nothing, and a bank feed you connect later is matched to these lines instead of bringing the year in twice.
+
+### Use It With Your AI
+
+Connect Solarium to Claude or ChatGPT and ask questions about your books, or have it categorize and fix things for you.
+
+- [Connect Solarium To Claude](https://trysolarium.com/resources/how-to/connect-solarium-to-claude/)
+- [Connect Solarium To ChatGPT](https://trysolarium.com/resources/how-to/connect-solarium-to-chatgpt/)
+
+<p align="center">
+  <img src="docs/images/connect-solarium-to-claude-1.png" alt="Solarium connected to Claude" width="640">
+</p>
+
+## Guides
+
+Plain-English guides from Solarium, each with sources:
+
+- [Bookkeeping how-to guides](https://trysolarium.com/resources/how-to/): every step in Solarium, with screenshots
+- [Canada tax handbook](https://trysolarium.com/resources/handbook/): GST/HST, GIFI, deductions, payroll and year-end
+- [GST/HST Explained](https://trysolarium.com/resources/handbook/gst-hst-explained/) and [Filing A GST/HST Return](https://trysolarium.com/resources/handbook/filing-a-gst-hst-return/)
+- [GIFI Explained](https://trysolarium.com/resources/handbook/gifi-explained/): the codes your categories map to
+- [What A Receipt Needs](https://trysolarium.com/resources/handbook/what-a-receipt-needs/) and [The Six-Year Record Rule](https://trysolarium.com/resources/handbook/six-year-record-rule/)
+- [Prepare Your GST/HST Return In Solarium](https://trysolarium.com/resources/how-to/prepare-your-gst-hst-return/)
+- [Move Your Books From Wave](https://trysolarium.com/resources/how-to/move-your-books-from-wave/)
+
+Questions? Visit [trysolarium.com](https://trysolarium.com/?utm_source=github&utm_medium=readme&utm_campaign=year_of_books).
 
 ## Contributing
 
